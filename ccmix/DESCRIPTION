@@ -1,0 +1,41 @@
+Package: ccmix
+Type: Package
+Title: Conditional Copulas as Finite Mixtures with Copula-Space Ball Weights
+Version: 0.1.0
+Authors@R: c(
+    person("Emmanuel", "Ambriz", role = c("aut", "cre"),
+           email = "emmanuel.ambrizlobato@kaust.edu.sa"),
+    person("Emilien", "Joly", role = "aut"),
+    person("Maurizio", "Filippone", role = "aut"),
+    person("Hernando", "Ombao", role = "aut"))
+Description: Estimates a bivariate conditional copula C(. | v), with conditioning
+    vector v in [0,1]^p, as a finite mixture of parametric copulas whose weights are
+    cluster frequencies in balls of a candidate-copula dissimilarity. The pipeline
+    follows the accompanying methodological article: bandwidth calibration by a
+    cross-validated Brier score (proper rule) or by the stability and locality of
+    conditional Spearman's rho (heuristic rule); candidate-copula dissimilarity;
+    parent-function hierarchy; mature clusters with copula-guided absorption;
+    component families by AIC; radius by leave-one-out conditional pseudo-likelihood;
+    out-of-fold evaluation, cross-validation with confidence on the held-out log
+    score, and selection of the resolution by between-fold dispersion. Includes
+    plotting and summary tools, and the simulators and true conditional copulas of
+    the simulation settings.
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    Rcpp (>= 1.0.8),
+    VineCopula (>= 2.4.0),
+    digest,
+    pbivnorm,
+    parallel,
+    stats,
+    utils
+LinkingTo: Rcpp
+Suggests:
+    ggplot2 (>= 3.4.0),
+    patchwork,
+    interp,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

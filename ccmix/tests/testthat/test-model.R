@@ -1,0 +1,16 @@
+test_that("a small model fits and its evaluation functions are coherent", {
+  skip_on_cran()
+  d <- ccm_simulate_setting("MIX", 150, 11)
+  r <- ccm_resolutions(d, h = 0.2, k0_max = 8)
+  expect_true(length(r) >= 1)
+  m <- r[[length(r)]]
+  V <- matrix(c(0.2, 0.8)); L <- ccm_weights(m, V)
+  expect_equal(rowSums(L), c(1, 1))
+  W <- cbind(c(0.3, 0.6), c(0.4, 0.7))
+  e <- 1e-5; num <- (ccm_cdf(m, cbind(W[, 1] + e, W[, 2]), V, lambda = L) - ccm_cdf(m, cbind(W[, 1] - e, W[, 2]), V, lambda = L)) / (2 * e)
+  expect_equal(ccm_hfunc(m, W, V, cond = 1, lambda = L), num, tolerance = 1e-4)
+  u <- ccm_hfunc(m, W, V, cond = 1, lambda = L)
+  expect_equal(ccm_hinv(m, u, W[, 1], V, cond = 1, lambda = L), W[, 2], tolerance = 1e-6)
+  s <- ccm_simulate(m, matrix(rep(0.5, 20)), seed = 1); expect_equal(dim(s), c(20, 2))
+  expect_true(all(abs(ccm_rho(m, V, lambda = L)) <= 1))
+})

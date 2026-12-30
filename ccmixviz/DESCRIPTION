@@ -1,0 +1,25 @@
+Package: ccmixviz
+Type: Package
+Title: Figures for Conditional-Copula Mixtures Fitted with 'ccmix'
+Version: 0.1.0
+Authors@R: c(
+    person("Emmanuel", "Ambriz", role = c("aut", "cre"),
+           email = "emmanuel.ambrizlobato@kaust.edu.sa"),
+    person("Emilien", "Joly", role = "aut"),
+    person("Maurizio", "Filippone", role = "aut"),
+    person("Hernando", "Ombao", role = "aut"))
+Description: A graphical pipeline for the output of 'ccmix::ccm_pipeline()': exploratory
+    analysis of the working pseudo-sample (CPIT pairs and reference conditional Spearman's
+    rho), calibration of the bandwidth, selection of the resolution (confidence set and
+    between-fold dispersion), calibration of the radius, and the fitted model (components,
+    conditional Spearman's rho, mixture weights along the conditioning variable when p = 1
+    and as contour surfaces when p = 2). Every function returns a 'ggplot2'/'patchwork'
+    object; ccv_report() writes all figures and tables of a fit to a folder.
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: ccmix, ggplot2 (>= 3.4.0), patchwork (>= 1.1.0), scales,
+        stats, utils
+Suggests: interp, ggrepel, VineCopula, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
