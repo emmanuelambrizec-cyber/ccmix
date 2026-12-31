@@ -51,7 +51,7 @@ Rscript replication/render/section6.R      # Figures 4-6, S2; Tables 1, S2, S5; 
 Rscript replication/render/supplement.R    # Tables S1, S3, S4; Figure S3; numbers of Sections S3 and S8
 ```
 
-They read `replication/results/`, which holds the summaries of the 900 replicates of the Monte Carlo study (`mc_results.csv`, one row per replicate and bandwidth rule; `mc_summary.csv`; `median_reps.csv`) and the complete output of the replicates shown in the figures: the median replicates with n = 1500 (MIX r = 44, FR1 r = 95, FR2 r = 96) and the replicate of Figure S3 (MIX r = 45). The median share of the risk accrued for 0.4 < v ≤ 0.6 in MIX (Section 6.4) needs the final fits of all 100 replicates and is computed at level 3.
+They read `replication/results/`, which holds the summaries of the 900 replicates of the Monte Carlo study (`mc_results.csv`, one row per replicate and bandwidth rule; `mc_summary.csv`; `median_reps.csv`; `mix_transition_share.csv`) and the complete output of the replicates shown in the figures: the median replicates with n = 1500 (MIX r = 44, FR1 r = 95, FR2 r = 96) and the replicate of Figure S3 (MIX r = 45). `mix_transition_share.csv` holds, for each MIX replicate with n = 1500, the share of the risk accrued for 0.4 < v ≤ 0.6 (Section 6.4), computed from the final fits of the 100 replicates by `simulation/transition_share.R`.
 
 ### Level 2: the exoplanet illustration and single replicates (about 20 minutes to a few hours)
 
